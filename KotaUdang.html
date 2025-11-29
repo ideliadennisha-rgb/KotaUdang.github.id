@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cirebon - Kota Udang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variabel CSS untuk kemudahan perubahan */
+        :root {
+            /* Perubahan Warna ke Pink */
+            --primary-color: #FF69B4; /* Hot Pink - Untuk Navigasi, Judul Utama */
+            --secondary-color: #F48FB1; /* Light Pink - Untuk Aksen & Border */
+            --accent-color: #FF1493; /* Deep Pink - Untuk Tombol Sekunder */
+            
+            --text-color: #333; /* Warna Teks Hitam/Gelap */
+            --light-bg: #f8f8f8; 
+            --dark-bg: #1f1f1f;
+        }
+
+        /* Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header/Navigasi */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* Hero Section (Cover) */
+        #hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('https://i.imgur.com/WiBSdnX.jpeg') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        #hero h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        #hero p {
+            font-size: 1.5em;
+            font-weight: 300;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+        }
+        
+        /* CTA Buttons Style */
+        .cta-buttons a {
+            padding: 12px 25px;
+            margin: 0 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary {
+            background-color: var(--accent-color);
+            color: white;
+            border: 2px solid var(--accent-color);
+        }
+        
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+
+        /* Content Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+
+        /* Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5em;
+            color: var(--primary-color); /* Pink */
+            font-weight: 700;
+            border-bottom: 3px solid var(--secondary-color); /* Light Pink Accent */
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-left: auto;
+            margin-right: auto;
+            width: fit-content;
+        }
+        
+        .section-title-left {
+            font-size: 2em;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--primary-color); /* Pink */
+        }
+        .section-title-left span {
+            background-color: white; 
+            padding: 0 15px;
+            border-bottom: 4px solid var(--primary-color); /* Pink */
+            display: inline-block;
+        }
+
+        /* Portofolio Section (Mirip Box pada Screenshot) */
+        #portofolio {
+            padding: 40px 0;
+            background-color: var(--light-bg);
+        }
+        
+        .portofolio-content-box {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-intro {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        /* Gaya Foto Profil */
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 3px solid var(--secondary-color); /* Light Pink Accent */
+        }
+        
+        .profile-intro p {
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0;
+        }
+
+        .portofolio-link-wrapper {
+            text-align: center;
+        }
+        
+        .portofolio-link-wrapper .btn-accent {
+            background-color: var(--secondary-color); /* Light Pink */
+            color: var(--text-color); /* Diubah ke warna teks gelap untuk kontras */
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: opacity 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .portofolio-link-wrapper .btn-accent:hover {
+            opacity: 0.8;
+        }
+        
+        /* Sejarah Section */
+        #sejarah p {
+            max-width: 900px;
+            margin: 20px auto;
+            text-align: justify;
+            font-size: 1.1em;
+        }
+
+        /* Gallery Sections (Wisata, Kuliner, Keagamaan) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        /* Style untuk Deskripsi di Bawah Caption */
+        .gallery-caption p {
+            font-size: 0.9em;
+            font-weight: 400;
+            margin-top: 5px;
+            color: #555;
+            line-height: 1.3;
+        }
+
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9em;
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-wrap: wrap; 
+                margin-top: 10px;
+                padding-left: 0;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            #hero {
+                height: 60vh;
+            }
+            
+            .profile-intro {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-pic {
+                margin: 0 auto 15px auto;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#hero" class="logo">CIREBON</a>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#portofolio">Portofolio Saya</a></li>
+                    <li><a href="#kuliner">Kuliner</a></li>
+                    <li><a href="#sejarah">Sejarah</a></li>
+                    <li><a href="#keagamaan">Keagamaan</a></li>
+                    <li><a href="#wisata">Pariwisata</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h1>Cirebon, Kota Udang</h1>
+            <p>"selamat datang kota udang, kota kang ning pinggir laut"</p>
+            
+            <div class="cta-buttons">
+                <a href="#kuliner" class="btn btn-primary">Jelajahi Kuliner Khas</a>
+                <a href="#wisata" class="btn btn-secondary">Lihat Destinasi Wisata</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="portofolio">
+        <div class="container">
+            <h2 class="section-title-left"><span>💼 Portofolio Saya</span></h2>
+            <div class="portofolio-content-box">
+                <div class="profile-intro">
+                    <img src="https://i.imgur.com/fGGXiC4.jpeg" alt="Foto Profil Idelia Denisa" class="profile-pic">
+                    <p>
+                        **Perkenalkan, Saya Idelia Denisa.** Seorang mahasiswa STMIK Ikmi Cirebon yang fokus pada pengembangan web dan desain. Saya antusias terhadap budaya Cirebon, serta tertarik pada desain responsif dan UX/UI dengan sentuhan kearifan lokal.
+                        <br><br>
+                        *Kecintaan pada tanah kelahiran mendorong saya untuk menghadirkan nilai budaya dalam setiap karya digital.*
+                    </p>
+                </div>
+                <div class="portofolio-link-wrapper">
+                    <a href="https://ideliadennisha-rgb.github.io/pertemuan14.github.id/pertemuan14.html" target="_blank" class="btn-accent">
+                        Kunjungi Portofolio Lengkap Saya &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sejarah">
+        <div class="container">
+            <h2 class="section-title">Sejarah Awal Mula Cirebon</h2>
+            <p>
+                Menurut Manuskrip Purwaka Caruban Nagari, pada abad XIV di pantai Laut Jawa ada sebuah desa nelayan kecil bernama Muara Jati. Pada waktu itu sudah banyak kapal asing yang datang untuk berniaga dengan penduduk setempat. Pengurus pelabuhan adalah Ki Gedeng Alang-Alang yang ditunjuk oleh penguasa Kerajaan Galuh (Padjadjaran). Dan di pelabuhan ini juga terlihat aktivitas Islam semakin berkembang. Ki Gedeng Alang-Alang memindahkan tempat pemukiman ke tempat pemukiman baru di Lemahwungkuk, 5 km arah selatan mendekati kaki bukit menuju kerajaan Galuh. Sebagai kepala pemukiman baru diangkatlah Ki Gedeng Alang-Alang dengan gelar Kuwu Cerbon.
+            </p>
+            <p>
+                Pada Perkembangan selanjutnya, Pangeran Walangsungsang, putra Prabu Siliwangi ditunjuk sebagai Adipati Cirebon dengan Gelar Cakrabumi. Pangeran inilah yang mendirikan Kerajaan Cirebon, diawali dengan tidak mengirimkan upeti kepada Raja Galuh. Oleh Raja Galuh dijawab dengan mengirimkan bala tentara ke Cirebon Untuk menundukkan Adipati Cirebon, namun ternyata Adipati Cirebon terlalu kuat bagi Raja Galuh sehingga ia keluar sebagai pemenang.
+            </p>
+            <p>
+                Dengan demikian berdirilah kerajaan baru di Cirebon dengan Raja bergelar Cakrabuana. Berdirinya kerajaan Cirebon menandai diawalinya Kerajaan Islam Cirebon dengan pelabuhan Muara Jati yang aktivitasnya berkembang sampai kawasan Asia Tenggara.
+            </p>
+        </div>
+    </section>
+
+    <section id="wisata">
+        <div class="container">
+            <h2 class="section-title">Wisata Destination</h2>
+            <div class="gallery-grid">
+                
+                <div class="gallery-item">
+                    <img src="https://i.imgur.com/mvuO3i0.jpeg" alt="Ade Irma Land">
+                    <div class="gallery-caption">
+                        Ade Irma Land
+                        <p>Taman rekreasi modern yang menyediakan berbagai wahana air dan hiburan keluarga di Cirebon.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://i.imgur.com/SYXIGOI.jpeg" alt="Situ Patok">
+                    <div class="gallery-caption">
+                        Situ Patok
+                        <p>Danau alami yang menawarkan pemandangan tenang dan suasana pedesaan yang asri, cocok untuk bersantai.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://i.imgur.com/ANwGNYb.jpeg" alt="Goa Sunyaragi">
+                    <div class="gallery-caption">
+                        Goa Sunyaragi
+                        <p>Kompleks goa buatan peninggalan Sultan Cirebon, terkenal dengan arsitektur menyerupai karang, dulunya tempat meditasi.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://i.imgur.com/uzfhEES.jpeg" alt="Batik Trusmi">
+                    <div class="gallery-caption">
+                        Batik Trusmi
+                        <p>Sentra industri batik khas Cirebon dengan motif legendaris Mega Mendung, menjadi oleh-oleh wajib.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://i.imgur.com/5bd2I4e.jpeg" alt="Pantai Kejawanan">
+                    <div class="gallery-caption">
+                        Pantai Kejawanan
+                        <p>Destinasi wisata bahari di Cirebon yang populer untuk menikmati pemandangan kapal nelayan dan sunset.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="kuliner">
+        <div class="container">
+            <h2 class="section-title">Kuliner Andalan</h2>
+            <div class="gallery-grid">
+                
+                <div class="gallery-item">
+                    <img src="https://i.imgur.com/I5PaGeQ.jpeg" alt="Nasi Lengko">
+                    <div class="gallery-caption">
+                        Nasi Lengko
+                        <p>Makanan khas vegetarian yang sehat, terdiri dari nasi dengan tauge, timun, tahu, tempe, dan bumbu kacang.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://i.imgur.com/Xr4Kvxb.jpeg" alt="Docang">
+                    <div class="gallery-caption">
+                        Docang
+                        <p>Sajian berkuah unik dari lontong, daun singkong, tauge, dan kuah kental yang terbuat dari kelapa muda parut.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://i.imgur.com/eLc8Ozw.jpeg" alt="Empal Gentong">
+                    <div class="gallery-caption">
+                        Empal Gentong
+                        <p>Ikon kuliner Cirebon. Soto/gulai daging sapi yang dimasak dalam gentong tanah liat menggunakan kayu bakar.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://i.imgur.com/d00NJUG.jpeg" alt="Kerupuk Udang">
+                    <div class="gallery-caption">
+                        Kerupuk Udang
+                        <p>Oleh-oleh wajib Cirebon, melambangkan julukan Kota Udang, dengan rasa udang yang kuat dan tekstur renyah.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://i.imgur.com/PrOGhYB.jpeg" alt="Mie Koclok">
+                    <div class="gallery-caption">
+                        Mie Koclok
+                        <p>Mie rebus dengan kuah santan kental ('koclok'), disajikan dengan suwiran ayam, tauge, dan telur rebus.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="keagamaan">
+        <div class="container">
+            <h2 class="section-title">Keagamaan</h2>
+            <div class="gallery-grid">
+                
+                <div class="gallery-item">
+                    <img src="https://i.imgur.com/aw0poey.jpeg" alt="Masjid Agung Sang Cipta Rasa">
+                    <div class="gallery-caption">
+                        Masjid Agung Sang Cipta Rasa
+                        <p>Masjid tertua di Cirebon, dibangun pada masa Wali Songo, terkenal dengan arsitektur khas dan sembilan pintunya.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://i.imgur.com/lL4zWc1.jpeg" alt="Keraton Kasepuhan">
+                    <div class="gallery-caption">
+                        Keraton Kasepuhan
+                        <p>Pusat kebudayaan dan sejarah Cirebon, menyimpan banyak peninggalan Islam dan menjadi saksi syiar agama.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://i.imgur.com/pvhMeF1.jpeg" alt="Masjid Merah Panjunan">
+                    <div class="gallery-caption">
+                        Masjid Merah Panjunan
+                        <p>Unik dengan bata merahnya, memadukan unsur Islam dan Hindu/Budha, dibangun oleh pedagang Cina Muslim.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Cirebon, Kota Udang. Dibuat dengan semangat. | <a href="https://ideliadennisha-rgb.github.io/pertemuan14.github.id/pertemuan14.html" target="_blank">Lihat Portofolio</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
